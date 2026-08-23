@@ -1,0 +1,138 @@
+## Contexto del proyecto
+ 
+Necesito que construyas el sitio web de **Renacer Aroma Perfumería**, una empresa que comercializa **perfumes de imitación** ("inspirados en" fragancias reconocidas) con un catálogo amplio.
+ 
+**Restricción central e innegociable: el proyecto NO TIENE BACKEND.** Todo es 100% estático, corre en el navegador y se deployea en un hosting estático (Vercel / Netlify / GitHub Pages). Nada de servidor, base de datos, API propia, ni pasarela de pago.
+ 
+El objetivo del sitio es:
+1. Promocionar la marca y transmitir profesionalismo.
+2. Mostrar el catálogo de perfumes como si fuera un ecommerce (navegar, filtrar, ver detalle).
+3. Permitir armar un carrito persistente.
+4. Cerrar la "compra" generando un mensaje prearmado de WhatsApp con el pedido.
+---
+ 
+## Stack
+ 
+- **Vite + React + TypeScript**
+- **Tailwind CSS** (con los colores de marca configurados como tokens en `tailwind.config`, no hardcodeados por todos lados)
+- **React Router** para las rutas
+- Estado global del carrito con **Context + useReducer** (no hace falta Zustand/Redux, pero si lo justificás, dale)
+- Íconos: `lucide-react`
+- Sin dependencias pesadas innecesarias. Build liviano.
+Los productos viven en un archivo de datos local (`src/data/products.ts`) tipado con TypeScript. Generá **entre 24 y 36 productos de ejemplo** repartidos entre categorías. Usá imágenes placeholder por ahora (por ejemplo `https://placehold.co/600x800/084449/f5f1e8?text=...` o assets locales), pero dejá el campo `image` listo para reemplazar por fotos reales sin tocar el resto del código.
+ 
+Modelo de producto sugerido (ajustalo si ves algo mejor):
+ 
+```ts
+type Product = {
+  id: string;
+  name: string;            // "Renacer 042"
+  inspiredBy: string;      // "Inspirado en Bleu de Chanel"
+  brandNote?: string;
+  gender: 'Femenino' | 'Masculino' | 'Unisex';
+  family: 'Amaderado' | 'Floral' | 'Oriental' | 'Cítrico' | 'Fougère' | 'Gourmand';
+  sizes: { ml: number; price: number }[];   // 30ml / 60ml / 100ml
+  intensity: 'Suave' | 'Media' | 'Alta';
+  duration: string;        // "6-8 horas"
+  description: string;
+  notes: { top: string[]; heart: string[]; base: string[] };
+  image: string;
+  featured?: boolean;
+  stock: boolean;
+};
+```
+ 
+---
+ 
+## Identidad visual — esto es lo más importante
+ 
+La estética tiene que ser **"old money"**: sobria, elegante, atemporal, cara. Nada de vibra startup, nada de gradientes neón, nada de emojis en la UI, nada de sombras azules genéricas de Tailwind. Si el resultado parece un template de Bootstrap, está mal.
+ 
+**Paleta (usá exactamente estos valores):**
+ 
+| Rol | Hex | Uso |
+|---|---|---|
+| Primario | `#084449` | Turquesa profundo. Fondos de secciones oscuras, header, footer, tipografía de titulares sobre claro. |
+| Secundario | `#f3722a` | Naranja. **Acento, no protagonista.** CTAs, detalles, subrayados, hover. Máx ~5% de la superficie. |
+| Secundario | `#372c2c` | Marrón oscuro. Texto de cuerpo, superficies alternativas. |
+| Neutro crema | derivalo (ej. `#f7f4ee` / `#efe9df`) | Fondo principal. El sitio respira sobre crema, no sobre blanco puro. |
+| Dorado sutil | derivalo (ej. `#c9a86a`) | Filetes, bordes finos, separadores ornamentales. Con mucha moderación. |
+ 
+**Tipografía:**
+- Titulares: una serif con carácter — **Cormorant Garamond**, **Playfair Display** o **EB Garamond**. Tamaños generosos, tracking amplio en los títulos chicos, uso de versalitas/uppercase con `letter-spacing` para labels.
+- Cuerpo: una sans limpia y neutra — **Inter**, **Jost** o **Karla**.
+- Jerarquía tipográfica clara y contrastada: el lujo se construye con espacio en blanco y tipografía, no con decoración.
+**Principios de diseño a respetar:**
+- Mucho aire. Padding vertical generoso entre secciones (`py-24` / `py-32` en desktop).
+- Bordes de 1px finos en dorado/marrón en vez de sombras pesadas. `border-radius` mínimo o nulo (0–4px) — las esquinas muy redondeadas rompen la vibra.
+- Grilla ordenada y alineación estricta. Nada descentrado "por diseño".
+- Transiciones suaves y discretas (200–300ms, ease-out). Micro-interacciones en hover de las cards del catálogo (leve zoom de imagen, aparición de un CTA).
+- Fotografía de producto en formato retrato (3:4), fondo neutro consistente.
+- Mobile-first real. En mobile tiene que verse igual de premium.
+---
+ 
+## Estructura del sitio
+ 
+### Home (`/`)
+- **Hero** a pantalla casi completa: fondo turquesa profundo o imagen con overlay, titular serif grande, subtítulo corto, CTA primario ("Ver catálogo") y secundario ("Consultar por WhatsApp").
+- **Franja de valor**: 3–4 ítems (envíos a todo el país, larga duración, atención personalizada, precios accesibles) con íconos de línea fina.
+- **Destacados**: carrusel o grilla de 6–8 productos `featured`.
+- **Sobre Renacer Aroma**: bloque editorial a dos columnas (texto + imagen), tono cálido y de oficio.
+- **Cómo comprar**: 3 pasos ilustrados (elegís → agregás al carrito → confirmás por WhatsApp).
+- **CTA final** + footer completo (redes, contacto, horarios, medios de pago aceptados).
+### Catálogo (`/catalogo`)
+- Grilla responsive (2 col mobile / 3 col tablet / 4 col desktop).
+- **Filtros**: género, familia olfativa, rango de precio, tamaño. Búsqueda por nombre o por "inspirado en".
+- **Orden**: destacados, precio asc/desc, alfabético.
+- Los filtros se reflejan en la **query string** para que las URLs sean compartibles.
+- Estado vacío bien resuelto cuando no hay resultados.
+### Detalle de producto (`/producto/:id`)
+- Imagen grande, nombre, "inspirado en", selector de tamaño (que actualiza el precio), descripción, pirámide olfativa (salida / corazón / fondo), intensidad y duración.
+- Botón "Agregar al carrito" con feedback visual.
+- Sección "También te puede gustar" con productos de la misma familia.
+### Carrito
+- **Drawer lateral** que se abre desde el ícono del header (no una página aparte).
+- Listar ítems con imagen, nombre, tamaño elegido, precio unitario, control de cantidad (+/–), botón eliminar.
+- Subtotal, contador de ítems en el badge del header.
+- **Persistencia en `localStorage`** con una key versionada (ej. `renacer_cart_v1`). Al montar la app se hidrata desde ahí; validá los datos guardados contra el catálogo actual y descartá ítems que ya no existan (nunca crashees por cache vieja).
+- Botón "Finalizar pedido por WhatsApp".
+### Checkout → WhatsApp (`/checkout` o modal)
+Formulario mínimo, **sin backend**: nombre, localidad, método de entrega (retiro / envío), método de pago preferido (efectivo / transferencia), y una nota opcional.
+ 
+Al confirmar, se abre `https://wa.me/<NUMERO>?text=<mensaje encodeado>` en una pestaña nueva.
+ 
+**Formato exacto del mensaje** (usá `encodeURIComponent` sobre el string completo):
+ 
+```
+*NUEVO PEDIDO — Renacer Aroma Perfumería*
+ 
+*Cliente:* {nombre}
+*Localidad:* {localidad}
+*Entrega:* {retiro en local | envío a domicilio}
+*Pago:* {efectivo | transferencia}
+ 
+*Pedido:*
+1. {nombre} — {ml}ml x{cantidad} — ${subtotal}
+2. {nombre} — {ml}ml x{cantidad} — ${subtotal}
+ 
+*Total: ${total}*
+ 
+*Nota:* {nota o "—"}
+ 
+_Pedido generado desde renacerAroma.com_
+```
+ 
+Poné el número de WhatsApp en una constante de configuración (`src/config/site.ts`) junto con nombre, email, redes y datos de contacto, para que se cambie en un solo lugar. Usá un placeholder tipo `549351XXXXXXX` y dejalo comentado.
+ 
+---
+ 
+## Requisitos técnicos
+ 
+- **Accesibilidad**: HTML semántico, focus visible, `aria-label` en botones de ícono, contraste AA (ojo con el naranja sobre crema — usalo para bordes/fills, no para texto chico).
+- **SEO**: `<title>` y meta description por ruta, Open Graph, `favicon`, `robots.txt`, datos estructurados `Product` en JSON-LD.
+- **Performance**: lazy loading de imágenes, `width`/`height` explícitos para evitar CLS, code splitting por ruta.
+- **Formato de precios** en pesos argentinos con `Intl.NumberFormat('es-AR')`.
+- Todo el copy en **español rioplatense** (voseo), tono cálido y profesional, sin exageraciones publicitarias.
+- Código tipado, componentes chicos y reutilizables, sin `any`.
+- Nota legal: el copy debe decir siempre **"inspirado en"** o "aroma similar a", nunca presentar los productos como si fueran de la marca original. Incluí un disclaimer discreto en el footer aclarando que son fragancias alternativas sin relación con las casas originales.
+---
