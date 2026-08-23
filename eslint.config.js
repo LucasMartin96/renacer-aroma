@@ -27,8 +27,6 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       '@typescript-eslint/no-explicit-any': 'error',
-      // ESLint no-restricted-imports guard for useSearchParams -> useCatalogParams.ts
-      // is added when that file is introduced in a later work unit.
     },
   },
   {
@@ -46,6 +44,29 @@ export default tseslint.config(
             {
               name: '@radix-ui/react-dialog',
               message: 'Import Radix Dialog only inside src/components/ui/Drawer.tsx (design D6).',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    // Design: "Desync elimination" — useCatalogParams.ts is the ONLY write
+    // path to the catalog query string. Every other file must go through
+    // its `params`/`update`/`reset` instead of calling useSearchParams
+    // directly, which is what keeps page/filter state from ever desyncing.
+    files: ['**/*.{ts,tsx}'],
+    ignores: ['src/features/catalog/useCatalogParams.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'react-router-dom',
+              importNames: ['useSearchParams'],
+              message:
+                'Only call useSearchParams inside src/features/catalog/useCatalogParams.ts (design: Desync elimination).',
             },
           ],
         },
