@@ -27,9 +27,29 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       '@typescript-eslint/no-explicit-any': 'error',
-      // ESLint no-restricted-imports guards for the design's containment boundaries
-      // (Radix to Drawer.tsx, useSearchParams to useCatalogParams.ts) are added
-      // when those files are introduced in later work units.
+      // ESLint no-restricted-imports guard for useSearchParams -> useCatalogParams.ts
+      // is added when that file is introduced in a later work unit.
+    },
+  },
+  {
+    // D6: Radix is only ever allowed inside the one wrapper component that
+    // owns the entire Radix Dialog integration boundary — everywhere else,
+    // importing it is an ESLint error, making the design's "scope creep"
+    // risk mechanically unreachable (audit = one file).
+    files: ['**/*.{ts,tsx}'],
+    ignores: ['src/components/ui/Drawer.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@radix-ui/react-dialog',
+              message: 'Import Radix Dialog only inside src/components/ui/Drawer.tsx (design D6).',
+            },
+          ],
+        },
+      ],
     },
   },
   prettierConfig,
