@@ -109,7 +109,7 @@ export default function Home() {
     <>
       <Seo
         title={`${site.name} — ${site.tagline}`}
-        description="Perfumes inspirados en fragancias reconocidas, con envíos a todo el país y atención personalizada."
+        description="Perfumes símil de fragancias reconocidas, con envíos a todo el país y atención personalizada."
         path="/"
       />
       <JsonLd data={organizationJsonLd()} />
@@ -141,8 +141,8 @@ function Hero({ whatsappUrl }: { whatsappUrl: string | null }) {
       <h1 className="sr-only">{site.name}</h1>
       <p className="mt-6 text-xs uppercase tracking-label text-brand-cream/70">{site.tagline}</p>
       <p className="mt-6 max-w-xl text-brand-cream/80">
-        Fragancias inspiradas en las composiciones más reconocidas, pensadas para durar y
-        acompañarte todos los días.
+        Fragancias símil de las composiciones más reconocidas, pensadas para durar y acompañarte
+        todos los días.
       </p>
       <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
         <Link to="/catalogo" className={INVERSE_LINK_CLASSES}>

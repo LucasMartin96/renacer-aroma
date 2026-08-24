@@ -32,7 +32,7 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
       <div className="mt-3 space-y-1">
         <p className="font-serif text-base text-ink">{product.name}</p>
-        <p className="text-xs text-ink-muted">Inspirado en {product.inspiredBy}</p>
+        <p className="text-xs text-ink-muted">Símil {product.inspiredBy}</p>
         <p className="text-sm text-ink-muted">
           Desde <Price amount={fromPrice} className="text-sm" />
         </p>

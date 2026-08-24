@@ -7,7 +7,7 @@ import { site } from '../../config/site'
 // renders, THEN it states products are alternative fragrances unrelated to
 // original houses."
 const DISCLAIMER =
-  'Renacer Aroma Perfumería elabora fragancias alternativas propias, inspiradas en composiciones reconocidas. No son productos originales y no tienen relación ni afiliación con las casas perfumísticas ni con las marcas mencionadas.'
+  'Renacer Aroma Perfumería elabora fragancias alternativas propias, símil a composiciones reconocidas. No son productos originales y no tienen relación ni afiliación con las casas perfumísticas ni con las marcas mencionadas.'
 
 const SOCIAL_LINKS = [
   { label: 'Instagram', href: site.social.instagram },

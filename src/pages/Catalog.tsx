@@ -51,7 +51,7 @@ export default function Catalog() {
     <>
       <Seo
         title={buildCatalogTitle(params)}
-        description="Catálogo de perfumes inspirados — Renacer Aroma Perfumería."
+        description="Catálogo de perfumes símil — Renacer Aroma Perfumería."
         path="/catalogo"
       />
       <div className="mx-auto max-w-7xl px-6 py-section">
@@ -73,7 +73,7 @@ export default function Catalog() {
               <Input
                 id="catalog-search"
                 type="search"
-                placeholder="Nombre o inspirado en…"
+                placeholder="Nombre o símil…"
                 value={params.q}
                 onChange={(event) => update({ q: event.target.value })}
                 className="mt-1.5"

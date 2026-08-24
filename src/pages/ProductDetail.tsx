@@ -64,7 +64,7 @@ function ProductDetailView({ product }: { product: Product }) {
     <>
       <Seo
         title={`${product.name} — Renacer Aroma Perfumería`}
-        description={`Inspirado en ${product.inspiredBy}. ${product.description}`}
+        description={`Símil ${product.inspiredBy}. ${product.description}`}
         path={`/producto/${product.id}`}
         image={product.image}
       />
@@ -88,7 +88,7 @@ function ProductDetailView({ product }: { product: Product }) {
                 (~2.6:1 on cream, fails AA — see components/ui/Field.tsx) to
                 `text-brand-primary` (~9.9:1). */}
             <p className="text-xs uppercase tracking-label text-brand-primary">
-              Inspirado en {product.inspiredBy}
+              Símil {product.inspiredBy}
             </p>
             <h1 className="mt-2 font-serif text-3xl text-ink">{product.name}</h1>
             <Price

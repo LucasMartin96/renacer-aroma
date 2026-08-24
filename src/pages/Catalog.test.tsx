@@ -30,7 +30,7 @@ describe('Catalog page', () => {
     expect(screen.queryByRole('navigation', { name: 'Paginación' })).not.toBeInTheDocument()
     // Companion non-empty assertion (triangulation): the grid DID render
     // real items, proving the hidden pagination isn't just an empty result.
-    expect(screen.getAllByRole('link', { name: /inspirado en/i }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('link', { name: /símil/i }).length).toBeGreaterThan(0)
   })
 
   it('shows the pagination nav with aria-current on the active page when results span multiple pages', () => {
