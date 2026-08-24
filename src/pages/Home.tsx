@@ -131,7 +131,14 @@ export default function Home() {
 function Hero({ whatsappUrl }: { whatsappUrl: string | null }) {
   return (
     <section className="flex min-h-[90vh] flex-col items-center justify-center bg-brand-primary px-6 py-section text-center">
-      <p className="text-xs uppercase tracking-label text-brand-cream/70">{site.tagline}</p>
+      <img
+        src="/logo.png"
+        alt={site.name}
+        width={128}
+        height={128}
+        className="h-28 w-28 object-contain sm:h-32 sm:w-32"
+      />
+      <p className="mt-6 text-xs uppercase tracking-label text-brand-cream/70">{site.tagline}</p>
       <h1 className="mt-4 max-w-3xl font-serif text-4xl text-brand-cream sm:text-5xl lg:text-6xl">
         {site.name}
       </h1>
