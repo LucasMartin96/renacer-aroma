@@ -134,14 +134,12 @@ function Hero({ whatsappUrl }: { whatsappUrl: string | null }) {
       <img
         src="/logo.png"
         alt={site.name}
-        width={128}
-        height={128}
-        className="h-28 w-28 object-contain sm:h-32 sm:w-32"
+        width={280}
+        height={280}
+        className="h-48 w-48 object-contain sm:h-56 sm:w-56 lg:h-64 lg:w-64"
       />
+      <h1 className="sr-only">{site.name}</h1>
       <p className="mt-6 text-xs uppercase tracking-label text-brand-cream/70">{site.tagline}</p>
-      <h1 className="mt-4 max-w-3xl font-serif text-4xl text-brand-cream sm:text-5xl lg:text-6xl">
-        {site.name}
-      </h1>
       <p className="mt-6 max-w-xl text-brand-cream/80">
         Fragancias inspiradas en las composiciones más reconocidas, pensadas para durar y
         acompañarte todos los días.

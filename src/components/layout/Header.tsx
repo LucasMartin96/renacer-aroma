@@ -15,29 +15,29 @@ export function Header() {
   const { view, toggleDrawer } = useCart()
 
   return (
-    <header className="flex items-center justify-between gap-6 border-b border-hairline bg-surface px-6 py-4">
+    <header className="flex items-center justify-between gap-6 border-b border-hairline-strong bg-surface px-6 py-5">
       <Link to="/" className="flex items-center gap-3 font-serif text-lg text-ink">
         <img
-          src="/logo.png"
+          src="/icon.png"
           alt=""
           aria-hidden="true"
-          width={40}
-          height={40}
-          className="h-10 w-10 rounded-sm object-cover"
+          width={44}
+          height={44}
+          className="h-11 w-11 object-contain"
         />
         {site.name}
       </Link>
 
-      <nav aria-label="Principal" className="hidden items-center gap-6 sm:flex">
+      <nav aria-label="Principal" className="hidden items-center gap-8 sm:flex">
         <Link
           to="/"
-          className="text-sm text-ink transition-colors duration-brand ease-brand hover:text-brand-primary"
+          className="border-b border-transparent pb-1 text-xs uppercase tracking-label text-ink transition-colors duration-brand ease-brand hover:border-brand-gold hover:text-brand-primary"
         >
           Inicio
         </Link>
         <Link
           to="/catalogo"
-          className="text-sm text-ink transition-colors duration-brand ease-brand hover:text-brand-primary"
+          className="border-b border-transparent pb-1 text-xs uppercase tracking-label text-ink transition-colors duration-brand ease-brand hover:border-brand-gold hover:text-brand-primary"
         >
           Catálogo
         </Link>
