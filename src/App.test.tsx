@@ -21,4 +21,13 @@ describe('App', () => {
 
     expect(await screen.findByRole('heading', { name: 'Catálogo' })).toBeInTheDocument()
   })
+
+  it('renders the code-split Checkout page when navigating to /checkout (WU7 routing wiring)', async () => {
+    window.history.pushState({}, '', '/checkout')
+    render(<App />)
+
+    expect(
+      await screen.findByRole('heading', { name: /finalizar pedido|carrito está vacío/i }),
+    ).toBeInTheDocument()
+  })
 })

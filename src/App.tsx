@@ -5,6 +5,7 @@ import { CartProvider } from './features/cart/CartContext'
 
 const Catalog = lazy(() => import('./pages/Catalog'))
 const ProductDetail = lazy(() => import('./pages/ProductDetail'))
+const Checkout = lazy(() => import('./pages/Checkout'))
 
 // The FULL routing tree (AppLayout, SkipLink, full nav Header, Footer,
 // ScrollToTop, catch-all NotFound route eagerly loaded) lands in WU8 (task
@@ -27,6 +28,7 @@ function App() {
               />
               <Route path="/catalogo" element={<Catalog />} />
               <Route path="/producto/:id" element={<ProductDetail />} />
+              <Route path="/checkout" element={<Checkout />} />
             </Routes>
           </Suspense>
         </main>

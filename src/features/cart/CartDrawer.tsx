@@ -1,10 +1,19 @@
 import { Minus, Plus, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { Drawer } from '../../components/ui/Drawer'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { IconButton } from '../../components/ui/IconButton'
 import { Price } from '../../components/ui/Price'
 import { ProductImage } from '../../components/ui/ProductImage'
 import { useCart } from './CartContext'
+
+// Design: "CartDrawer's 'Finalizar pedido' CTA navigates to /checkout AND
+// closes the drawer (proposal decision 6 — no modal-over-drawer stacking)."
+// A styled <Link> rather than <Button> — same "Link styled as a primary
+// button" pattern as pages/NotFound.tsx and pages/Checkout.tsx's empty-cart
+// CTA, since a <button> cannot nest inside/act as an <a>.
+const PRIMARY_LINK_CLASSES =
+  'mt-4 inline-flex w-full items-center justify-center gap-2 rounded bg-brand-primary px-6 py-3 text-sm tracking-title text-brand-cream transition-colors duration-brand ease-brand hover:bg-brand-primary-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hairline-strong focus-visible:ring-offset-2 focus-visible:ring-offset-surface'
 
 export function CartDrawer() {
   const { view, isOpen, closeDrawer, setQty, remove } = useCart()
@@ -72,6 +81,9 @@ export function CartDrawer() {
             <span className="text-sm font-medium uppercase tracking-label">Subtotal</span>
             <Price amount={view.subtotal} className="text-base" />
           </div>
+          <Link to="/checkout" onClick={closeDrawer} className={PRIMARY_LINK_CLASSES}>
+            Finalizar pedido por WhatsApp
+          </Link>
         </>
       )}
     </Drawer>

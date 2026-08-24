@@ -1,14 +1,31 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { CartProvider } from '../../features/cart/CartContext'
+import { CART_KEY } from '../../features/cart/cartStorage'
 import { Header } from './Header'
 
+// WU7: CartDrawer's "Finalizar pedido" CTA is a <Link to="/checkout">, which
+// requires Router context to render — Header must be wrapped in a Router
+// even for tests that never touch that CTA.
 function renderHeader() {
   return render(
     <CartProvider>
-      <Header />
+      <MemoryRouter initialEntries={['/']}>
+        <Header />
+        <Routes>
+          <Route path="/checkout" element={<p>Checkout page stub</p>} />
+        </Routes>
+      </MemoryRouter>
     </CartProvider>,
+  )
+}
+
+function seedCart() {
+  localStorage.setItem(
+    CART_KEY,
+    JSON.stringify({ v: 1, items: [{ productId: 'ra-01', ml: 30, qty: 1 }] }),
   )
 }
 
@@ -88,5 +105,20 @@ describe('Header cart trigger + CartDrawer a11y', () => {
     await user.click(screen.getByRole('button', { name: /cerrar/i }))
 
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  })
+
+  it('the "Finalizar pedido por WhatsApp" CTA navigates to /checkout and closes the drawer', async () => {
+    seedCart()
+    const user = userEvent.setup()
+    renderHeader()
+
+    const trigger = screen.getByRole('button', { name: /carrito/i })
+    await user.click(trigger)
+
+    const cta = await screen.findByRole('link', { name: /finalizar pedido por whatsapp/i })
+    await user.click(cta)
+
+    expect(await screen.findByText('Checkout page stub')).toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 })
