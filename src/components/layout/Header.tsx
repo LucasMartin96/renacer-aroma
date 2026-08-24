@@ -16,7 +16,15 @@ export function Header() {
 
   return (
     <header className="flex items-center justify-between gap-6 border-b border-hairline bg-surface px-6 py-4">
-      <Link to="/" className="font-serif text-lg text-ink">
+      <Link to="/" className="flex items-center gap-3 font-serif text-lg text-ink">
+        <img
+          src="/logo.png"
+          alt=""
+          aria-hidden="true"
+          width={40}
+          height={40}
+          className="h-10 w-10 rounded-sm object-cover"
+        />
         {site.name}
       </Link>
 

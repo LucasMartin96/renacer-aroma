@@ -43,9 +43,23 @@ describe('Checkout page', () => {
     )
   })
 
-  it('disables the WhatsApp CTA when the configured phone is still the placeholder (default site config)', async () => {
+  it('disables the WhatsApp CTA when the configured phone is still a placeholder', async () => {
+    vi.resetModules()
+    vi.doMock('../config/site', async (importOriginal) => {
+      const actual = await importOriginal<typeof import('../config/site')>()
+      return { ...actual, site: { ...actual.site, whatsappNumber: '549351XXXXXXX' } }
+    })
+
     seedCart()
-    renderCheckout()
+    const { CartProvider: FreshCartProvider } = await import('../features/cart/CartContext')
+    const { default: CheckoutWithPlaceholderPhone } = await import('./Checkout')
+    render(
+      <FreshCartProvider>
+        <MemoryRouter initialEntries={['/checkout']}>
+          <CheckoutWithPlaceholderPhone />
+        </MemoryRouter>
+      </FreshCartProvider>,
+    )
 
     const button = await screen.findByRole('button', { name: /finalizar pedido/i })
     expect(button).toBeDisabled()

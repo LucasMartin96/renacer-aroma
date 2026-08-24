@@ -16,17 +16,10 @@ export interface SeoProps {
 // Untested by design — pure presentational leaf, no branching beyond the
 // single `noindex`/`image` optional-tag toggles.
 //
-// WU8: `image` now defaults to the site-wide `/og-default.png` (brand-color
-// card, 1200x630) so every route gets a real Open Graph image even without a
-// per-product photo — routes that DO pass a specific `image` (ProductDetail)
-// still override it.
-export function Seo({
-  title,
-  description,
-  path,
-  image = '/og-default.png',
-  noindex = false,
-}: SeoProps) {
+// WU8: `image` defaults to the site-wide `/logo.png` so every route gets a
+// real Open Graph image even without a per-product photo — routes that DO
+// pass a specific `image` (ProductDetail) still override it.
+export function Seo({ title, description, path, image = '/logo.png', noindex = false }: SeoProps) {
   return (
     <>
       <title>{title}</title>

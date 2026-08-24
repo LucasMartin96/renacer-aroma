@@ -28,6 +28,14 @@ export function Footer() {
     <footer className="bg-brand-primary px-6 py-16 text-brand-cream">
       <div className="mx-auto grid max-w-7xl gap-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
+          <img
+            src="/logo.png"
+            alt=""
+            aria-hidden="true"
+            width={56}
+            height={56}
+            className="mb-3 h-14 w-14 rounded-sm object-cover"
+          />
           <p className="font-serif text-xl">{site.name}</p>
           <p className="mt-2 text-sm text-brand-cream/70">{site.tagline}</p>
         </div>
