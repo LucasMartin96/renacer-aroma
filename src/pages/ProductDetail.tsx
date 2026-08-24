@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
+import { JsonLd } from '../components/seo/JsonLd'
+import { productJsonLd } from '../components/seo/jsonLdBuilders'
 import { Seo } from '../components/seo/Seo'
 import { Button } from '../components/ui/Button'
 import { Price } from '../components/ui/Price'
@@ -66,6 +68,10 @@ function ProductDetailView({ product }: { product: Product }) {
         path={`/producto/${product.id}`}
         image={product.image}
       />
+      {/* seo-accessibility-performance spec: "Route metadata — GIVEN
+          /producto/:id, THEN JSON-LD Product reflects that product." D7:
+          rendered in place, not hoisted. */}
+      <JsonLd data={productJsonLd(product)} />
       <div className="mx-auto max-w-6xl px-6 py-section">
         <div className="grid gap-10 lg:grid-cols-2">
           <ProductImage
@@ -78,7 +84,10 @@ function ProductDetailView({ product }: { product: Product }) {
           />
 
           <div>
-            <p className="text-xs uppercase tracking-label text-brand-accent">
+            {/* WU8 AA contrast fix: recolored from `text-brand-accent`
+                (~2.6:1 on cream, fails AA — see components/ui/Field.tsx) to
+                `text-brand-primary` (~9.9:1). */}
+            <p className="text-xs uppercase tracking-label text-brand-primary">
               Inspirado en {product.inspiredBy}
             </p>
             <h1 className="mt-2 font-serif text-3xl text-ink">{product.name}</h1>

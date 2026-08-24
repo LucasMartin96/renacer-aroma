@@ -10,7 +10,13 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
   default: 'bg-surface-alt text-ink',
   outline: 'border border-hairline text-ink',
-  accent: 'bg-brand-accent text-brand-cream',
+  // WU8 AA contrast fix: this was `text-brand-cream` (cream text on the
+  // accent fill measures ~2.6:1, still fails AA even though accent-as-fill
+  // is the design's permitted usage — the fill being "allowed" doesn't
+  // exempt its own foreground text from contrast requirements). `text-ink`
+  // on the same accent fill measures ~4.65:1, which clears AA. Used by the
+  // header cart item-count badge (small text, so this matters).
+  accent: 'bg-brand-accent text-ink',
 }
 
 // Untested by design (Testing Strategy: "pure presentational leaves").

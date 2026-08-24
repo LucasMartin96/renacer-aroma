@@ -1,37 +1,42 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import { Header } from './components/layout/Header'
+import { AppLayout } from './components/layout/AppLayout'
+import { ScrollToTop } from './components/layout/ScrollToTop'
 import { CartProvider } from './features/cart/CartContext'
+import NotFound from './pages/NotFound'
 
+const Home = lazy(() => import('./pages/Home'))
 const Catalog = lazy(() => import('./pages/Catalog'))
 const ProductDetail = lazy(() => import('./pages/ProductDetail'))
 const Checkout = lazy(() => import('./pages/Checkout'))
 
-// The FULL routing tree (AppLayout, SkipLink, full nav Header, Footer,
-// ScrollToTop, catch-all NotFound route eagerly loaded) lands in WU8 (task
-// 8.5), which extends this exact wrapping rather than replacing it (per
-// tasks.md's own implementer note). This work unit only wires the two new
-// routes its pages need — /catalogo and /producto/:id, code-split via
-// React.lazy per the design's routing table — on top of WU4's existing
-// CartProvider + minimal Header.
+// Full routing tree (design: "BrowserRouter → CartProvider →
+// AppLayout(SkipLink, Header+CartDrawer, main, Footer) → ScrollToTop →
+// Suspense(RouteFallback) → Routes"). Extends WU4's original
+// CartProvider+Header wrap (Header itself unchanged in structure, only
+// extended in WU8) that WU6/WU7 already built /catalogo, /producto/:id and
+// /checkout routing on top of. This WU wraps that same tree in the full
+// AppLayout (SkipLink + full nav Header + Footer), adds ScrollToTop, wires
+// the lazy Home route at "/" (design routing table: Home is React.lazy, same
+// as every other route except NotFound), and adds the eager catch-all
+// NotFound route (design: "NotFound stays eager so a 404 never shows a
+// spinner").
 function App() {
   return (
     <BrowserRouter>
       <CartProvider>
-        <Header />
-        <main className="min-h-screen bg-surface text-ink">
+        <AppLayout>
+          <ScrollToTop />
           <Suspense fallback={<div className="px-6 py-section" />}>
             <Routes>
-              <Route
-                path="/"
-                element={<h1 className="font-serif text-3xl">Renacer Aroma Perfumería</h1>}
-              />
+              <Route path="/" element={<Home />} />
               <Route path="/catalogo" element={<Catalog />} />
               <Route path="/producto/:id" element={<ProductDetail />} />
               <Route path="/checkout" element={<Checkout />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
-        </main>
+        </AppLayout>
       </CartProvider>
     </BrowserRouter>
   )

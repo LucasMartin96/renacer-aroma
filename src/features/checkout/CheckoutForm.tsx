@@ -38,6 +38,11 @@ const FIELD_ORDER: (keyof CheckoutErrors)[] = [
 // submit, then on every change once submitted (design: "Validates on
 // submit, then on blur once submitted" — implemented here as on-change,
 // which is a superset that also covers blur).
+//
+// WU8 AA contrast fix: required-markers and error text (role="alert")
+// recolored from `text-brand-accent` (~2.6:1 on cream, fails AA — see
+// Field.tsx) to `text-brand-primary` (~9.9:1). No test asserts on color, so
+// this is a safe, behavior-preserving change.
 export function CheckoutForm({ cart, phoneConfigured, onSubmit }: CheckoutFormProps) {
   const [form, setForm] = useState<CheckoutFormData>(INITIAL_FORM)
   const [errors, setErrors] = useState<CheckoutErrors>({})
@@ -104,7 +109,7 @@ export function CheckoutForm({ cart, phoneConfigured, onSubmit }: CheckoutFormPr
       <fieldset aria-describedby={errors.delivery ? 'checkout-delivery-error' : undefined}>
         <legend className="text-sm font-medium text-ink">
           Entrega
-          <span aria-hidden="true" className="ml-1 text-brand-accent">
+          <span aria-hidden="true" className="ml-1 text-brand-primary">
             *
           </span>
         </legend>
@@ -132,7 +137,7 @@ export function CheckoutForm({ cart, phoneConfigured, onSubmit }: CheckoutFormPr
           </label>
         </div>
         {errors.delivery && (
-          <p id="checkout-delivery-error" role="alert" className="mt-1 text-sm text-brand-accent">
+          <p id="checkout-delivery-error" role="alert" className="mt-1 text-sm text-brand-primary">
             {errors.delivery}
           </p>
         )}
@@ -141,7 +146,7 @@ export function CheckoutForm({ cart, phoneConfigured, onSubmit }: CheckoutFormPr
       <fieldset aria-describedby={errors.payment ? 'checkout-payment-error' : undefined}>
         <legend className="text-sm font-medium text-ink">
           Pago
-          <span aria-hidden="true" className="ml-1 text-brand-accent">
+          <span aria-hidden="true" className="ml-1 text-brand-primary">
             *
           </span>
         </legend>
@@ -169,7 +174,7 @@ export function CheckoutForm({ cart, phoneConfigured, onSubmit }: CheckoutFormPr
           </label>
         </div>
         {errors.payment && (
-          <p id="checkout-payment-error" role="alert" className="mt-1 text-sm text-brand-accent">
+          <p id="checkout-payment-error" role="alert" className="mt-1 text-sm text-brand-primary">
             {errors.payment}
           </p>
         )}
@@ -184,7 +189,7 @@ export function CheckoutForm({ cart, phoneConfigured, onSubmit }: CheckoutFormPr
       </Field>
 
       {errors.cart && (
-        <p role="alert" className="text-sm text-brand-accent">
+        <p role="alert" className="text-sm text-brand-primary">
           {errors.cart}
         </p>
       )}

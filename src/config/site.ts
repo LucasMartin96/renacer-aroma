@@ -15,6 +15,9 @@ export const PRODUCTS_PER_PAGE = 12
 export const site = {
   name: 'Renacer Aroma Perfumería',
   tagline: 'Perfumería inspirada, a precio real',
+  // Canonical origin used by JSON-LD structured data (WU8) — swap once the
+  // real production domain is assigned; no other code needs to change.
+  url: 'https://renaceraroma.com',
   whatsappNumber: WHATSAPP_NUMBER_PLACEHOLDER,
   email: 'hola@renaceraroma.com',
   social: {

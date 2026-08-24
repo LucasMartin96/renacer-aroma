@@ -10,10 +10,13 @@ import { Link } from 'react-router-dom'
 // component) because Button renders a <button>, and nesting an <a> (Link)
 // inside a <button> is invalid HTML — the link itself needs to carry the
 // button styling.
+// WU8 AA contrast fix: "404" eyebrow recolored from `text-brand-accent`
+// (~2.6:1 on cream, fails AA — see components/ui/Field.tsx for the
+// computation) to `text-brand-primary` (~9.9:1).
 export default function NotFound() {
   return (
     <div className="mx-auto max-w-xl px-6 py-section text-center">
-      <p className="text-xs uppercase tracking-label text-brand-accent">404</p>
+      <p className="text-xs uppercase tracking-label text-brand-primary">404</p>
       <h1 className="mt-2 font-serif text-3xl text-ink">Página no encontrada</h1>
       <p className="mt-4 text-ink-muted">
         No encontramos lo que buscás. Puede que el enlace esté roto o el producto ya no esté
