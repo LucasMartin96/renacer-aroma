@@ -1,4 +1,3 @@
-import { placeholderImage } from '../lib/placeholder'
 import type { Product } from '../types/product'
 
 // 30 handwritten seed products (spec: Dataset bounds — 24 to 36 items).
@@ -32,7 +31,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Jazmín', 'Rosa'],
       base: ['Sándalo', 'Almizcle blanco'],
     },
-    image: '/tmp-preview/ali-bakhtiari-7ic3yF64FS8-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-01.jpg',
     featured: true,
     stock: true,
   },
@@ -56,7 +55,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Jazmín', 'Tuberosa'],
       base: ['Cacao', 'Haba tonka'],
     },
-    image: '/tmp-preview/charlesdeluvio-3IMl0kCxpHQ-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-02.jpg',
     stock: true,
   },
   {
@@ -79,7 +78,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Geranio', 'Salvia'],
       base: ['Ambroxan', 'Cedro'],
     },
-    image: '/tmp-preview/deanna-alys-xQwRvghauaU-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-03.jpg',
     featured: true,
     stock: true,
   },
@@ -103,7 +102,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Jengibre', 'Nuez moscada'],
       base: ['Vetiver', 'Incienso'],
     },
-    image: '/tmp-preview/delfina-iacub-nrkgRRskOBo-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-04.jpg',
     stock: true,
   },
   {
@@ -126,7 +125,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Cedro'],
       base: ['Almizcle'],
     },
-    image: '/tmp-preview/edoardo-cuoghi-ufuchdZawng-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-05.jpg',
     stock: false,
   },
   {
@@ -148,7 +147,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Jazmín', 'Ylang-ylang'],
       base: ['Almizcle', 'Pachulí'],
     },
-    image: '/tmp-preview/fernando-andrade-potCPE_Cw8A-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-06.jpg',
     stock: true,
   },
   {
@@ -171,7 +170,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Violeta', 'Jazmín'],
       base: ['Almizcle blanco', 'Madera de la India'],
     },
-    image: '/tmp-preview/filip-baotic-tgqnnQfq6C8-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-01.jpg',
     featured: true,
     stock: true,
   },
@@ -195,7 +194,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Geranio', 'Salvia'],
       base: ['Vainilla', 'Haba tonka'],
     },
-    image: '/tmp-preview/jeroen-den-otter-2b0JeJTEclQ-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-02.jpg',
     stock: true,
   },
   {
@@ -217,7 +216,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Geranio', 'Manzana'],
       base: ['Cuero', 'Sándalo'],
     },
-    image: '/tmp-preview/jeroen-van-roij-sLQt9PjsCcs-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-03.jpg',
     stock: true,
   },
   {
@@ -239,7 +238,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Notas verdes', 'Té verde'],
       base: ['Almizcle blanco', 'Cedro'],
     },
-    image: '/tmp-preview/jess-bailey-NaTza96eJm0-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-04.jpg',
     stock: true,
   },
   {
@@ -261,7 +260,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Café', 'Jazmín'],
       base: ['Vainilla', 'Pachulí'],
     },
-    image: '/tmp-preview/kelvin-lutan-5f4yovjJw4c-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-05.jpg',
     featured: true,
     stock: true,
   },
@@ -284,7 +283,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Flor de naranjo', 'Canela'],
       base: ['Mirra', 'Ámbar'],
     },
-    image: '/tmp-preview/laura-chouette--W7o_WC102U-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-06.jpg',
     stock: true,
   },
   {
@@ -306,7 +305,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Cacao', 'Especias'],
       base: ['Vainilla', 'Haba tonka'],
     },
-    image: '/tmp-preview/laura-chouette-4sKdeIMiFEI-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-01.jpg',
     featured: true,
     stock: true,
   },
@@ -329,7 +328,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Canela', 'Azafrán'],
       base: ['Tabaco', 'Haba tonka'],
     },
-    image: '/tmp-preview/laura-chouette-gbT2KAq1V5c-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-02.jpg',
     stock: true,
   },
   {
@@ -352,7 +351,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Ámbar gris'],
       base: ['Madera de cedro', 'Almizcle'],
     },
-    image: '/tmp-preview/laura-chouette-jmSl8pSJDFM-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-03.jpg',
     featured: true,
     stock: false,
   },
@@ -375,7 +374,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Jazmín', 'Bambú'],
       base: ['Almizcle liviano', 'Cedro'],
     },
-    image: '/tmp-preview/laurissi-CVz2Ove_NuI-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-04.jpg',
     stock: true,
   },
   {
@@ -397,7 +396,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Rosa', 'Frambuesa'],
       base: ['Pachulí', 'Almizcle'],
     },
-    image: '/tmp-preview/pavlo-talpa-1Mhre9qvZeY-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-05.jpg',
     stock: true,
   },
   {
@@ -419,7 +418,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Romero', 'Jazmín'],
       base: ['Almizcle blanco', 'Cedro'],
     },
-    image: '/tmp-preview/pavlo-talpa-x6uDzV1AHRI-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-06.jpg',
     featured: true,
     stock: true,
   },
@@ -442,7 +441,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Jazmín', 'Albahaca'],
       base: ['Vetiver', 'Almizcle'],
     },
-    image: '/tmp-preview/pavlo-talpa-XL1DXcwE2fg-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-01.jpg',
     stock: true,
   },
   {
@@ -465,7 +464,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Petitgrain'],
       base: ['Almizcle'],
     },
-    image: '/tmp-preview/ali-bakhtiari-7ic3yF64FS8-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-02.jpg',
     stock: true,
   },
   {
@@ -487,7 +486,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Rosa', 'Peonía'],
       base: ['Almizcle', 'Pachulí'],
     },
-    image: '/tmp-preview/charlesdeluvio-3IMl0kCxpHQ-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-03.jpg',
     stock: true,
   },
   {
@@ -509,7 +508,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Jazmín', 'Orquídea'],
       base: ['Pachulí', 'Vainilla'],
     },
-    image: '/tmp-preview/deanna-alys-xQwRvghauaU-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-04.jpg',
     stock: false,
   },
   {
@@ -531,7 +530,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Violeta', 'Geranio'],
       base: ['Cuero', 'Sándalo'],
     },
-    image: '/tmp-preview/delfina-iacub-nrkgRRskOBo-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-05.jpg',
     stock: true,
   },
   {
@@ -553,7 +552,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Geranio', 'Canela'],
       base: ['Musgo de roble', 'Cumarina'],
     },
-    image: '/tmp-preview/edoardo-cuoghi-ufuchdZawng-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-06.jpg',
     stock: true,
   },
   {
@@ -575,7 +574,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Especias'],
       base: ['Vainilla', 'Cuero'],
     },
-    image: '/tmp-preview/fernando-andrade-potCPE_Cw8A-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-01.jpg',
     featured: true,
     stock: true,
   },
@@ -598,7 +597,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Flor de azahar', 'Jazmín'],
       base: ['Praliné', 'Miel'],
     },
-    image: '/tmp-preview/filip-baotic-tgqnnQfq6C8-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-02.jpg',
     stock: true,
   },
   {
@@ -620,7 +619,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Flor de azahar'],
       base: ['Vainilla', 'Almizcle'],
     },
-    image: '/tmp-preview/jeroen-den-otter-2b0JeJTEclQ-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-03.jpg',
     stock: true,
   },
   {
@@ -642,7 +641,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Canela', 'Clavo de olor'],
       base: ['Vainilla', 'Sándalo'],
     },
-    image: '/tmp-preview/jeroen-van-roij-sLQt9PjsCcs-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-04.jpg',
     stock: true,
   },
   {
@@ -664,7 +663,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Canela', 'Rosa'],
       base: ['Cuero', 'Ámbar'],
     },
-    image: '/tmp-preview/jess-bailey-NaTza96eJm0-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-05.jpg',
     stock: true,
   },
   {
@@ -686,7 +685,7 @@ export const PRODUCTS: readonly Product[] = [
       heart: ['Haba tonka'],
       base: ['Vainilla', 'Ámbar'],
     },
-    image: '/tmp-preview/kelvin-lutan-5f4yovjJw4c-unsplash.jpg', // PREVIEW ONLY — do not commit
+    image: '/products/bottle-06.jpg',
     stock: true,
   },
 ] satisfies readonly Product[]
