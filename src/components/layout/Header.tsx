@@ -1,6 +1,7 @@
 import { ShoppingBag } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { site } from '../../config/site'
+import { cn } from '../../lib/cn'
 import { CartDrawer } from '../../features/cart/CartDrawer'
 import { useCart } from '../../features/cart/CartContext'
 import { Badge } from '../ui/Badge'
@@ -15,7 +16,7 @@ export function Header() {
   const { view, toggleDrawer } = useCart()
 
   return (
-    <header className="flex items-center justify-between gap-6 border-b border-hairline-strong bg-surface px-6 py-5">
+    <header className="sticky top-0 z-20 flex items-center justify-between gap-6 border-b border-hairline-strong bg-surface/90 px-6 py-5 backdrop-blur-md">
       <Link to="/" className="flex items-center gap-3 font-serif text-lg text-ink">
         <img
           src="/icon.png"
@@ -29,18 +30,29 @@ export function Header() {
       </Link>
 
       <nav aria-label="Principal" className="hidden items-center gap-8 sm:flex">
-        <Link
+        <NavLink
           to="/"
-          className="border-b border-transparent pb-1 text-xs uppercase tracking-label text-ink transition-colors duration-brand ease-brand hover:border-brand-gold hover:text-brand-primary"
+          end
+          className={({ isActive }) =>
+            cn(
+              'border-b pb-1 text-xs uppercase tracking-label transition-colors duration-brand ease-brand hover:border-brand-gold hover:text-brand-primary',
+              isActive ? 'border-brand-gold text-brand-primary' : 'border-transparent text-ink',
+            )
+          }
         >
           Inicio
-        </Link>
-        <Link
+        </NavLink>
+        <NavLink
           to="/catalogo"
-          className="border-b border-transparent pb-1 text-xs uppercase tracking-label text-ink transition-colors duration-brand ease-brand hover:border-brand-gold hover:text-brand-primary"
+          className={({ isActive }) =>
+            cn(
+              'border-b pb-1 text-xs uppercase tracking-label transition-colors duration-brand ease-brand hover:border-brand-gold hover:text-brand-primary',
+              isActive ? 'border-brand-gold text-brand-primary' : 'border-transparent text-ink',
+            )
+          }
         >
           Catálogo
-        </Link>
+        </NavLink>
       </nav>
 
       <div className="relative">
